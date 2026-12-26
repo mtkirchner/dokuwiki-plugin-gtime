@@ -1,0 +1,17 @@
+# Operating system & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Temporary archives & local test files
+*.zip
+*.ots
+*.tsr
+*.gtts
+cacert.pem
+tsa.crt
