@@ -1,0 +1,7 @@
+base   gtime
+author Michael Kirchner
+email  michael@hirnreck.de
+date   2026-12-26
+name   gtime plugin
+desc   Linked Timestamping (OpenTimestamps) and RFC 3161 Trusted Timestamping for DokuWiki
+url    https://www.dokuwiki.org/plugin:gtime

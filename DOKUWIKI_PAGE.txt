@@ -1,0 +1,51 @@
+====== gtime Plugin ======
+
+---- plugin ----
+description: Linked Timestamping (OpenTimestamps) and RFC 3161 Trusted Timestamping for DokuWiki pages and revisions
+author     : Michael Kirchner
+email      : michael@hirnreck.de
+type       : Action, Renderer
+lastupdate : 2026-12-26
+compatible : Kaos, Librarian, Jack Jackrum
+depends    :
+conflicts  :
+tags       : timestamp, security, integrity, opentimestamps, rfc3161, blockchain, audit
+downloadurl: https://github.com/mtkirchner/dokuwiki-plugin-gtime/archive/main.zip
+bugtracker : https://github.com/mtkirchner/dokuwiki-plugin-gtime/issues
+sourcerepo : https://github.com/mtkirchner/dokuwiki-plugin-gtime
+----
+
+===== Overview =====
+
+The **gtime** plugin automatically creates cryptographic timestamps for every DokuWiki page whenever it is saved or archived in the attic. This provides tamper-evident proof that a specific page version existed at a given point in time—without exposing the page content to third parties (only the SHA-256 hash is transmitted).
+
+Originally created in 2011 for the GuardTime keyless signature service, the plugin has been completely modernized for **PHP 8.x** and current DokuWiki releases. It features a modular provider architecture supporting two open, free timestamping standards:
+
+  * **OpenTimestamps (OTS):** Decentralized linked timestamping anchored in the Bitcoin blockchain via public calendar pools.
+  * **RFC 3161 Time Stamping Authority (TSA):** Classic PKI-based trusted timestamping (preconfigured with [[https://freetsa.org/|freeTSA.org]]).
+
+===== Features =====
+
+  * **Automatic Timestamping on Save:** Every new page and every historic revision in ''data/attic/'' receives its own cryptographic proof file (''.ots'' or ''.tsr'').
+  * **Hybrid Browser Verification ("Verify" Button):** Visitors can verify the integrity of the current or any historic page revision directly in their browser using WebCrypto SHA-256 hashing and public block explorers—no local software required.
+  * **Self-Contained Proof ZIP Export ("Download" Button):** Generates a ZIP archive containing the raw wiki page file, the corresponding timestamp proof file, and a ''README.txt'' with step-by-step instructions for independent offline verification using standard OS tools, OpenSSL, OpenTimestamps, or Python.
+  * **Background Blockchain Upgrade:** For OpenTimestamps, pending calendar proofs are automatically upgraded to full Bitcoin block attestations via DokuWiki's background indexer task runner (and on-demand when viewing or verifying a page).
+  * **Legacy Compatibility:** Existing ''.gtts'' files from the 2011 version are safely detected without errors.
+
+===== Configuration =====
+
+All settings can be adjusted in the DokuWiki **Configuration Manager**:
+
+^ Setting ^ Default ^ Description ^
+| ''provider'' | ''ots'' | Selects the active timestamping backend: ''ots'' (OpenTimestamps) or ''tsa'' (RFC 3161 TSA). |
+| ''ots_calendar_preset'' | ''https://a.pool.opentimestamps.org'' | Chooses one of the public OpenTimestamps calendar pools or ''custom''. |
+| ''ots_calendar_url'' | ''https://a.pool.opentimestamps.org'' | Custom OpenTimestamps calendar URL (used when preset is set to ''custom''). |
+| ''ots_upgrade_delay'' | ''7200'' | Waiting time in seconds (default: 2 hours) before the background indexer attempts to upgrade pending OTS proofs. |
+| ''tsa_url'' | ''https://freetsa.org/tsr'' | URL of the RFC 3161 Time Stamping Authority endpoint. |
+
+===== Supported Open-Source Projects & Donations =====
+
+This plugin relies on free, community-run timestamping infrastructure. Neither project requires registration or API keys. If you use this plugin regularly in production, please consider supporting these services:
+
+  * **OpenTimestamps:** An open-source protocol for trustless, blockchain-anchored linked timestamping created by Peter Todd and contributors. Project details and donation addresses (Bitcoin & Lightning) are available at [[https://opentimestamps.org/|opentimestamps.org]].
+  * **freeTSA.org:** A free, privacy-friendly RFC 3161 Time Stamping Authority (no logs, IPv4/IPv6 & Tor support). Server status, root certificates (''cacert.pem'', ''tsa.crt''), and PayPal/crypto donation links can be found at [[https://freetsa.org/|freetsa.org]].

@@ -1,0 +1,102 @@
+/**
+ * Stylesheet for the gtime DokuWiki timestamp widget.
+ *
+ * @license Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0)
+ * @author  Michael Kirchner <michael@hirnreck.de>
+ */
+
+.guardtime_timestamp {
+    border: 1px solid #ccc;
+    font-family: "Lucida Grande", Verdana, Arial, Helvetica, sans-serif;
+    border-radius: 4px;
+    margin: 15px 0 20px 0;
+    clear: both;
+    background: #fafafa;
+}
+
+.guardtime_timestamp_summary {
+    line-height: 22px;
+    font-size: 12px;
+    padding: 8px 12px;
+}
+
+.guardtime_timestamp_summary span.gtime_actions {
+    float: right;
+}
+
+.guardtime_timestamp_invalid {
+    color: #c00;
+    font-weight: bold;
+    margin-right: 6px;
+}
+
+.guardtime_timestamp_pending {
+    color: #b36b00;
+    font-weight: bold;
+    margin-right: 6px;
+}
+
+.guardtime_timestamp_summary .guardtime_timestamp_buttons {
+    display: inline-block;
+    padding: 1px 7px;
+    margin-left: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    border: 1px solid #666;
+    border-radius: 3px;
+    text-decoration: none;
+    color: #333;
+    background: #fff;
+}
+
+.guardtime_timestamp_summary .guardtime_timestamp_buttons:hover {
+    background: #eee;
+    color: #000;
+}
+
+.gtime_verify_result {
+    margin: 0 12px 10px 12px;
+    padding: 8px 10px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.gtime_verify_ok {
+    background: #e6f4ea;
+    border: 1px solid #34a853;
+    color: #137333;
+}
+
+.gtime_verify_warn {
+    background: #fef7e0;
+    border: 1px solid #fbbc04;
+    color: #8a5300;
+}
+
+.gtime_verify_err {
+    background: #fce8e6;
+    border: 1px solid #ea4335;
+    color: #c5221f;
+}
+
+.guardtime_timestamp_details {
+    font-size: 11px;
+    padding: 0 12px 10px 12px;
+    overflow-x: auto;
+}
+
+.guardtime_timestamp_details table.guardtime_details {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.guardtime_timestamp_details table.guardtime_details tr td {
+    padding: 4px 6px;
+    border-top: 1px solid #e5e5e5;
+    vertical-align: top;
+}
+
+.clear {
+    clear: both;
+}
