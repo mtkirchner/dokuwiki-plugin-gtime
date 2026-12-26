@@ -1,0 +1,5 @@
+# Exclude documentation screenshots, CI workflows, and meta files from release ZIPs
+/docs export-ignore
+/.github export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
